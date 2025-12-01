@@ -1,28 +1,28 @@
-# 🚗 Araba Galerisi Yönetim Sistemi
+# 🚗 Car Gallery Management System
 
-Bu proje, **ASP.NET Core MVC (.NET 8)** kullanılarak geliştirilmiş modern bir web uygulamasıdır. Proje, araçların listelenmesi, eklenmesi, güncellenmesi ve silinmesi (CRUD) işlemlerini gerçekleştirir.
+This project is a modern web application developed using **ASP.NET Core MVC (.NET 8)**. It allows users to manage a car inventory with Create, Read, Update, and Delete (CRUD) operations.
 
-## 🛠 Kullanılan Teknolojiler ve Mimari
+## 🛠 Technologies & Architecture
 
 * **Platform:** .NET 8.0
 * **Framework:** ASP.NET Core MVC
-* **Veritabanı:** SQLite (Entity Framework Core ile Code-First yaklaşımı)
-* **Tasarım Deseni:** Repository Design Pattern (Interface & Dependency Injection)
+* **Database:** SQLite (Code-First with Entity Framework Core)
+* **Design Pattern:** Repository Design Pattern (Interface & Dependency Injection)
 * **IDE:** Visual Studio Code
 
-## 🚀 Öne Çıkan Özellikler
+## 🚀 Key Features
 
-* **Repository Pattern:** Veri erişim katmanı (Data Access Layer) ile İş mantığı (Business Logic) birbirinden `Interface` yapısı kullanılarak ayrılmıştır (Loose Coupling).
-* **CRUD İşlemleri:** Araç ekleme, okuma, güncelleme ve silme fonksiyonları.
-* **Validasyonlar:** Data Annotations kullanılarak sunucu taraflı veri doğrulama (Örn: Motor hacmi aralığı, Zorunlu alanlar).
-* **Veritabanı:** SQLite kullanılarak kalıcı veri saklama.
+* **Repository Pattern:** Implemented `Interface` structure to separate the Data Access Layer from the Controller, ensuring loose coupling and clean architecture.
+* **CRUD Operations:** Full capability to add, view, edit, and delete cars.
+* **Data Validation:** Server-side validation using Data Annotations (e.g., Engine capacity range, Required fields).
+* **Persistent Storage:** Data is stored permanently using SQLite.
 
-## 📦 Kurulum
+## 📦 How to Run
 
-Projeyi bilgisayarınızda çalıştırmak için:
+To run this project locally:
 
-1.  Repoyu klonlayın.
-2.  Terminalde proje klasörüne gidin.
-3.  Gerekli paketleri yükleyin: `dotnet restore`
-4.  Veritabanını oluşturun: `dotnet ef database update`
-5.  Projeyi ayağa kaldırın: `dotnet run`
+1.  Clone the repository.
+2.  Navigate to the project folder in the terminal.
+3.  Restore dependencies: `dotnet restore`
+4.  Update/Create database: `dotnet ef database update`
+5.  Run the application: `dotnet run`
