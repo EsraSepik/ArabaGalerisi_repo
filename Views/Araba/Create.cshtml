@@ -1,0 +1,62 @@
+@model ArabaGalerisi.Models.Araba
+
+@{
+    ViewData["Title"] = "Yeni Araba Ekle";
+}
+
+<div class="container mt-4">
+    <h2>Yeni Araba Ekle</h2>
+    <hr />
+    
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Create" method="post">
+                
+                <div class="form-group mb-3">
+                    <label asp-for="Marka" class="control-label">Marka</label>
+                    <input asp-for="Marka" class="form-control" placeholder="Örn: BMW" />
+                    <span asp-validation-for="Marka" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Model" class="control-label">Model</label>
+                    <input asp-for="Model" class="form-control" placeholder="Örn: 3.20i" />
+                    <span asp-validation-for="Model" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Renk" class="control-label">Renk</label>
+                    <input asp-for="Renk" class="form-control" />
+                    <span asp-validation-for="Renk" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Yil" class="control-label">Yil</label>
+                    <input asp-for="Yil" class="form-control" type="number" />
+                    <span asp-validation-for="Yil" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="MotorHacmi" class="control-label">Motor Hacmi (cc)</label>
+                    <input asp-for="MotorHacmi" class="form-control" type="number" />
+                    <span asp-validation-for="MotorHacmi" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-check mb-3">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="IkinciElMi" /> @Html.DisplayNameFor(model => model.IkinciElMi) (İkinci El ise işaretleyin)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Kaydet</button>
+                    <a asp-action="Index" class="btn btn-secondary">Geri Dön</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@*Burası yeni araba ekleyeceğimiz form. Araba.cs modelinde yazdığımız kurallar 
+([Required], [Range]) burada asp-validation-for sayesinde hata mesajı olarak çıkacak.
+*@

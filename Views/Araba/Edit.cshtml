@@ -1,0 +1,68 @@
+@model ArabaGalerisi.Models.Araba
+
+@{
+    ViewData["Title"] = "Araba Düzenle";
+}
+
+<div class="container mt-4">
+    <h2>Araba Düzenle</h2>
+    <hr />
+    
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Edit" method="post">
+                
+                <input type="hidden" asp-for="Id" />
+
+                <div class="form-group mb-3">
+                    <label asp-for="Marka" class="control-label">Marka</label>
+                    <input asp-for="Marka" class="form-control" />
+                    <span asp-validation-for="Marka" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Model" class="control-label">Model</label>
+                    <input asp-for="Model" class="form-control" />
+                    <span asp-validation-for="Model" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Renk" class="control-label">Renk</label>
+                    <input asp-for="Renk" class="form-control" />
+                    <span asp-validation-for="Renk" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Yil" class="control-label">Yil</label>
+                    <input asp-for="Yil" class="form-control" type="number" />
+                    <span asp-validation-for="Yil" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="MotorHacmi" class="control-label">Motor Hacmi (cc)</label>
+                    <input asp-for="MotorHacmi" class="form-control" type="number" />
+                    <span asp-validation-for="MotorHacmi" class="text-danger"></span>
+                </div>
+
+                <div class="form-group form-check mb-3">
+                    <label class="form-check-label">
+                        <input class="form-check-input" asp-for="IkinciElMi" /> İkinci El
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-warning">Güncelle</button>
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@*Burası çok önemli bir detaya sahip. Güncelleme yaparken hangi ID'li arabayı güncellediğimizi sisteme 
+söylememiz lazım. O yüzden formun içine Gizli Input (Hidden Input) koyuyoruz.
+<input type="hidden" asp-for="Id" />
+Eğer o gizli input (hidden) orada OLMASAYDI: Tarayıcı sunucuya şunları gönderirdi: Marka: BMW, Renk: Kırmızı. Sunucu (Controller) şaşırırdı: "Tamam rengi kırmızı yapacağım 
+ama HANGİ ARABANIN?" Çünkü ID bilgisi gitmediği için C# tarafında Id 
+varsayılan olarak 0 gelirdi. Listede ID'si 0 olan araba olmadığı için güncelleme başarısız olurdu.
+O gizli input ORADA OLDUĞUNDA: Kullanıcı ekranda ID kutusunu görmez (çünkü hidden), ama "Güncelle"ye bastığında tarayıcı sunucuya şunları gönderir: Id: 5, Marka: BMW, Renk: Kırmızı.
+*@
